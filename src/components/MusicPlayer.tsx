@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { music } from "../data";
 
-const EVENTS = ["pointerdown", "keydown", "touchend"] as const;
+const EVENTS = ["click", "touchend", "keydown"] as const;
 
 /** Sticky bottom bezel with music on/off. Change the song in src/data.ts (`music`). */
 export default function MusicPlayer() {
@@ -33,12 +33,19 @@ export default function MusicPlayer() {
     }
   };
 
-  // Browsers block autoplay, so music starts on the visitor's first tap/click/key.
+  // Browsers block autoplay, so music starts on the visitor's first real tap/click/key.
+  // If the browser blocks an attempt (for example after a scroll), it keeps listening and tries again.
   useEffect(() => {
     if (missing) return;
-    const start = () => {
-      if (!userPaused.current) void play();
-      EVENTS.forEach((e) => window.removeEventListener(e, start));
+    const start = async () => {
+      if (userPaused.current) return;
+      try {
+        await audioRef.current?.play();
+        setPlaying(true);
+        EVENTS.forEach((e) => window.removeEventListener(e, start));
+      } catch {
+        /* blocked, so keep listening and try on the next tap */
+      }
     };
     EVENTS.forEach((e) => window.addEventListener(e, start));
     return () => EVENTS.forEach((e) => window.removeEventListener(e, start));
