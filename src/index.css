@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+main { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: #fdf9f2;
+  color: #7a0a1e;
+  font-family: "Tiro Devanagari Hindi", serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.paisley {
+  background-color: #6a0419;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(160, 30, 50, 0.35) 0 2px, transparent 3px),
+    radial-gradient(ellipse 60px 90px at 25% 30%, transparent 56%, rgba(150, 25, 45, 0.28) 57% 60%, transparent 61%),
+    radial-gradient(ellipse 40px 70px at 70% 62%, transparent 56%, rgba(150, 25, 45, 0.28) 57% 60%, transparent 61%),
+    radial-gradient(circle at 75% 80%, rgba(160, 30, 50, 0.3) 0 3px, transparent 4px),
+    radial-gradient(ellipse at 50% 40%, #7d0a22 0%, #4a0413 100%);
+  background-size: 140px 140px, 160px 160px, 160px 160px, 120px 120px, 100% 100%;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f6e3a0 0%, #dcb344 55%, #b88a22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Devanagari matras sit above/below the line box; padding keeps the clipped gradient from cutting them */
+  display: inline-block;
+  line-height: 1.5;
+  padding: 0.28em 0.12em 0.22em;
+}
+
+.mandala {
+  background-image: radial-gradient(circle at center, transparent 0 30%, rgba(212, 169, 58, 0.12) 31% 32%, transparent 33% 45%, rgba(212, 169, 58, 0.1) 46% 47%, transparent 48% 60%, rgba(212, 169, 58, 0.08) 61% 62%, transparent 63%);
+}
+
+/* Hero type scales with screen HEIGHT as well as width so names never collide on short phones or landscape */
+.hero-name { font-size: clamp(2.8rem, 10.5svh, 5.2rem); }
+.hero-title { font-size: clamp(2.2rem, 6.2svh, 3.3rem); }
+@media (min-width: 640px) { .hero-name { font-size: clamp(2.8rem, 11svh, 5.8rem); } }
+@media (min-width: 768px) and (min-height: 800px) {
+  .hero-name { font-size: clamp(4rem, 10svh, 7rem); }
+  .hero-title { font-size: clamp(2.6rem, 5.5svh, 4rem); }
+}
+@media (max-height: 520px) {
+  .hero-name { font-size: clamp(2.2rem, 17svh, 4.2rem); }
+  .hero-title { font-size: clamp(1.8rem, 11svh, 2.4rem); }
+}
